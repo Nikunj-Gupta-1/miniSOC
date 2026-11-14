@@ -62,7 +62,7 @@ flowchart LR
 ### Network Mode (Simple & Safe)
 Give each VirtualBox VM **two network adapters**:
 - **Adapter 1 — NAT:** Lets the VM reach the internet to download Wazuh, Sysmon, and updates.
-- **Adapter 2 — Host-Only Adapter (`192.168.56.0/24`):** Gives both VMs fixed private IPs (e.g., `192.168.56.10` for Ubuntu Wazuh, `192.168.56.20` for Windows) so agent traffic stays isolated and your host browser opens `https://192.168.56.10` directly.
+- **Adapter 2 — Host-Only Adapter (`192.168.56.0/24`):** VirtualBox automatically assigns private lab IPs (e.g., `192.168.56.101` for Ubuntu Wazuh and `192.168.56.102` for Windows) so agent traffic stays isolated and your host browser opens `https://<WAZUH_IP>` directly with zero manual network configuration.
 
 ### RAM Budget Guide
 Wazuh All-in-One (with OpenSearch) officially recommends **8 GB RAM / 4 vCPU**, though a test lab can run on 6 GB RAM using the `-i` installer flag.

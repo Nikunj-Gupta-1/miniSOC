@@ -5,6 +5,11 @@
 - **Date:** `<YYYY-MM-DD>`
 - **Environment:** VirtualBox Lab (`Ubuntu 24.04 Wazuh 4.14 All-in-One` + `Windows Evaluation VM`)
 
+> **How to Use This Template (3 Easy Steps):**
+> 1. Run all 4 scenarios from `scripts/simulate_attacks.ps1` and take 1 screenshot per alert in the Wazuh Dashboard.
+> 2. Run `python ai_helper/triage.py --live` and open `ai_helper/output/triage_summary.md`.
+> 3. Replace the `<...>` placeholders below with what **you** saw in your Dashboard (see the filled-in **Sample Example** first so you know what a finished section looks like).
+
 ---
 
 ## 1. Executive Summary
@@ -18,8 +23,8 @@ Briefly state in 3–4 plain sentences:
 
 ## 2. Architecture & Data Flow Overview
 
-- **Monitored Endpoint:** `win-eval-victim` (`192.168.56.20`) running Wazuh Agent + Sysmon
-- **SIEM / SOC Brain:** `wazuh-server` (`192.168.56.10`) running Wazuh Manager + OpenSearch Indexer + Dashboard
+- **Monitored Endpoint:** `win-eval-victim` (`<Windows VM 192.168.56.x IP>`) running Wazuh Agent + Sysmon
+- **SIEM / SOC Brain:** `wazuh-server` (`<Ubuntu VM 192.168.56.x IP>`) running Wazuh Manager + OpenSearch Indexer + Dashboard
 - **AI Triage Helper:** `ai_helper/triage.py` (OpenRouter model: `<model_used>`) used strictly as a triage assistant; all evidence below was manually verified in the Dashboard.
 
 ---
@@ -35,9 +40,44 @@ Briefly state in 3–4 plain sentences:
 
 ---
 
+## Sample Reference Example (Delete Before Submitting)
+
+<details>
+<summary><strong>Click to see what one completed Incident section looks like</strong></summary>
+
+### INC-001 (Sample): Repeated Failed Logon Attempts on `win-eval-victim`
+
+- **Detection Timestamp (UTC):** `2026-11-14 14:05:01 - 14:05:03 UTC`
+- **Affected Host & Account:** `win-eval-victim` / `miniSOC_fake_user`
+- **Alert Source:** Windows Security Event Log (`Event ID 4625`)
+
+#### A. What the AI Helper Flagged
+- Flagged a burst of failed Windows authentication attempts against `miniSOC_fake_user` mapped to MITRE `T1110` (Brute Force).
+- Suggested checking whether the target account actually exists, confirming the source IP, and checking whether any successful logon (`4624`) followed.
+
+#### B. Manual Investigation Findings (Dashboard Evidence)
+- **Raw Event ID / Rule:** Windows Event `4625`, Wazuh Rule `60122` (Level `10`).
+- **Key Clues Observed:** Source `127.0.0.1` (`WIN-EVAL`), target user `miniSOC_fake_user`, no matching Event `4624` success afterward.
+- **Screenshot Reference:** `[Insert Dashboard Screenshot #1 here]`
+
+#### C. Timeline of Events
+| Time | Event |
+| :--- | :--- |
+| `14:05:01` | Brute-force simulation began failing logins against `miniSOC_fake_user`. |
+| `14:05:03` | Wazuh Rule `60122` fired in OpenSearch Dashboard after repeated failures. |
+| `14:10:00` | Analyst verified logs, confirmed no successful breach (`4624`), and closed incident. |
+
+#### D. Root Cause & Remediation Recommendations
+- **Root Cause:** Controlled lab simulation testing failed authentication detection.
+- **Real-World Containment & Fix:** Block offending IP if external, enforce Account Lockout Policy, require MFA/NLA on RDP, and verify no valid accounts were compromised.
+
+</details>
+
+---
+
 ## 4. Detailed Incident Investigations
 
-*(Duplicate this block for each incident INC-001 through INC-004.)*
+*(Fill in INC-001 through INC-004 using your own Dashboard screenshots and observations.)*
 
 ### INC-001: `<Incident Title>`
 
@@ -46,7 +86,7 @@ Briefly state in 3–4 plain sentences:
 - **Alert Source:** `<Windows Security / Sysmon / Windows Defender>`
 
 #### A. What the AI Helper Flagged
-> Paste 2–3 key bullet points from `ai_helper/output/triage_summary.md` and note what you confirmed or corrected manually.
+> Paste 2–3 key bullet points from `ai_helper/output/triage_summary.md` and note what you confirmed manually.
 
 #### B. Manual Investigation Findings (Dashboard Evidence)
 - **Raw Event ID / Rule:** `<Event ID / Wazuh Rule ID>`

@@ -392,6 +392,7 @@ def build_arg_parser() -> argparse.ArgumentParser:
     )
     source = parser.add_mutually_exclusive_group(required=True)
     source.add_argument("--file", type=Path, help="Path to exported Wazuh/OpenSearch JSON alerts.")
+    source.add_argument("--live", action="store_true", help="Pull recent alerts using OPENSEARCH_URL from ai_helper/.env.")
     source.add_argument("--opensearch-url", help="OpenSearch base URL, e.g. https://192.168.56.10:9200")
     parser.add_argument("--min-level", type=int, default=DEFAULT_MIN_LEVEL, help="Minimum Wazuh rule level (default: 7).")
     parser.add_argument("--max-groups", type=int, default=DEFAULT_MAX_GROUPS, help="Max alert groups per run (default: 5).")
@@ -414,16 +415,26 @@ def main(argv: Optional[list[str]] = None) -> int:
         raw_alerts = load_alerts_from_file(args.file)
         source_label = str(args.file)
     else:
+        opensearch_url = args.opensearch_url or os.environ.get("OPENSEARCH_URL", "").strip()
+        if not opensearch_url:
+            print(
+                "Error: Set OPENSEARCH_URL in ai_helper/.env or pass --opensearch-url.",
+                file=sys.stderr,
+            )
+            return 2
         os_user = os.environ.get("OPENSEARCH_USER", "admin")
-        os_pass = os.environ.get("OPENSEARCH_PASS", "")
-        if not os_pass:
-            print("Error: OPENSEARCH_PASS is required when using --opensearch-url.", file=sys.stderr)
+        os_pass = os.environ.get("OPENSEARCH_PASS", "").strip()
+        if not os_pass or os_pass == "replace-with-wazuh-admin-password":
+            print(
+                "Error: Set your real OPENSEARCH_PASS (Wazuh admin password) in ai_helper/.env.",
+                file=sys.stderr,
+            )
             return 2
         verify_tls = os.environ.get("OPENSEARCH_VERIFY_TLS", "false").lower() == "true"
         raw_alerts = fetch_alerts_from_opensearch(
-            args.opensearch_url, os_user, os_pass, min_level=args.min_level, verify_tls=verify_tls
+            opensearch_url, os_user, os_pass, min_level=args.min_level, verify_tls=verify_tls
         )
-        source_label = args.opensearch_url
+        source_label = opensearch_url
 
     groups = group_alerts(raw_alerts, min_level=args.min_level, max_groups=args.max_groups)
     if not groups:
@@ -479,6 +490,13 @@ def main(argv: Optional[list[str]] = None) -> int:
         f"Wrote triage briefing to {args.output} "
         f"({len(results)} group(s), {cache_hits} cache hit(s), model={model})."
     )
+    for idx, item in enumerate(results, start=1):
+        group = item["group"]
+        print(
+            f"  {idx}. Rule {group['rule_id']} (Level {group['rule_level']}, x{group['occurrences']}) "
+            f"- {group['description']}"
+        )
+    print("Next step: Open the briefing above and copy verified clues into reports/INCIDENT_REPORT_TEMPLATE.md.")
     return 0
 
 

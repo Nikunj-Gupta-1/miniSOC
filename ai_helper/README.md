@@ -21,26 +21,28 @@ To keep usage near **\$0** out of your \$10 OpenRouter balance:
 
 ## Quick Usage
 
-### 1. Preview Without Spending Anything (`--dry-run`)
+*(Use `python` on Windows or `python3` on Mac/Linux.)*
+
+### 1. Preview Sample Alerts Without Spending Anything (`--dry-run`)
 ```bash
-python3 ai_helper/triage.py --file ai_helper/sample_alerts.json --dry-run
+python ai_helper/triage.py --file ai_helper/sample_alerts.json --dry-run
 ```
 
-### 2. Configure Your OpenRouter Key
+### 2. Configure Your Keys (`ai_helper/.env`)
+- **Windows:** `copy ai_helper\.env.example ai_helper\.env`
+- **Mac / Linux:** `cp ai_helper/.env.example ai_helper/.env`
+
+Edit `ai_helper/.env` in any text editor and set `OPENROUTER_API_KEY` (and `OPENSEARCH_URL` + `OPENSEARCH_PASS` when querying your Ubuntu VM live).
+
+### 3. Run Against Your Live Lab (`--live`)
 ```bash
-cp ai_helper/.env.example ai_helper/.env
-# Edit ai_helper/.env and set OPENROUTER_API_KEY
+python ai_helper/triage.py --live --dry-run
+python ai_helper/triage.py --live
 ```
 
-### 3. Run Against Exported Alerts
+### 4. Or Run Against an Exported JSON File (`--file`)
 ```bash
-python3 ai_helper/triage.py --file ai_helper/sample_alerts.json
+python ai_helper/triage.py --file ai_helper/sample_alerts.json
 ```
-The briefing is written to `ai_helper/output/triage_summary.md`.
 
-### 4. Query OpenSearch Directly From the Lab
-```bash
-python3 ai_helper/triage.py --opensearch-url https://192.168.56.10:9200 --dry-run
-python3 ai_helper/triage.py --opensearch-url https://192.168.56.10:9200
-```
-*(Set `OPENSEARCH_USER` and `OPENSEARCH_PASS` in `ai_helper/.env`.)*
+Read the generated plain-English briefing in **`ai_helper/output/triage_summary.md`**.

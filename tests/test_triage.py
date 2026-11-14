@@ -185,6 +185,26 @@ class TestDryRunAndCaching(unittest.TestCase):
         self.assertEqual(sent_req.full_url, "https://192.168.56.10:9200/wazuh-alerts-*/_search")
         self.assertTrue(sent_req.get_header("Authorization").startswith("Basic "))
 
+    def test_live_flag_reads_opensearch_url_from_env_for_dry_run(self) -> None:
+        sample = json.loads(SAMPLE_ALERTS_PATH.read_text(encoding="utf-8"))
+        with mock.patch.dict(
+            "os.environ",
+            {"OPENSEARCH_URL": "https://192.168.56.101:9200", "OPENSEARCH_PASS": "lab-pass"},
+            clear=True,
+        ), mock.patch.object(
+            triage, "fetch_alerts_from_opensearch", return_value=[sample[5]]
+        ) as mocked_fetch:
+            exit_code = triage.main(["--live", "--dry-run"])
+
+        self.assertEqual(exit_code, 0)
+        mocked_fetch.assert_called_once_with(
+            "https://192.168.56.101:9200",
+            "admin",
+            "lab-pass",
+            min_level=triage.DEFAULT_MIN_LEVEL,
+            verify_tls=False,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
