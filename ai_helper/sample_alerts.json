@@ -1,0 +1,151 @@
+[
+  {
+    "@timestamp": "2026-11-14T14:01:02.100Z",
+    "agent": {"id": "001", "name": "win-eval-victim", "ip": "192.168.56.20"},
+    "decoder": {"name": "windows_eventchannel"},
+    "full_log": "VERBOSE_RAW_NOISE_THAT_SHOULD_BE_DROPPED_BY_COMPACTION",
+    "rule": {
+      "id": "60106",
+      "level": 3,
+      "description": "Windows: User successfully logged on to the system.",
+      "groups": ["windows", "windows_security"]
+    },
+    "data": {
+      "win": {
+        "system": {"eventID": "4624", "channel": "Security"},
+        "eventdata": {"targetUserName": "Student", "ipAddress": "127.0.0.1"}
+      }
+    }
+  },
+  {
+    "@timestamp": "2026-11-14T14:02:10.000Z",
+    "agent": {"id": "001", "name": "win-eval-victim", "ip": "192.168.56.20"},
+    "rule": {
+      "id": "550",
+      "level": 5,
+      "description": "Integrity checksum changed (routine temp file).",
+      "groups": ["ossec", "syscheck"]
+    }
+  },
+  {
+    "@timestamp": "2026-11-14T14:05:01.000Z",
+    "agent": {"id": "001", "name": "win-eval-victim", "ip": "192.168.56.20"},
+    "full_log": "RAW_EVENT_XML_BLOAT_1",
+    "rule": {
+      "id": "60122",
+      "level": 10,
+      "description": "Windows: Logon failure - unknown user or bad password (multiple attempts).",
+      "mitre": {"id": ["T1110"], "tactic": ["Credential Access"]}
+    },
+    "data": {
+      "win": {
+        "system": {"eventID": "4625", "channel": "Security"},
+        "eventdata": {
+          "targetUserName": "miniSOC_fake_user",
+          "ipAddress": "127.0.0.1",
+          "workstationName": "WIN-EVAL"
+        }
+      }
+    }
+  },
+  {
+    "@timestamp": "2026-11-14T14:05:02.000Z",
+    "agent": {"id": "001", "name": "win-eval-victim", "ip": "192.168.56.20"},
+    "full_log": "RAW_EVENT_XML_BLOAT_2",
+    "rule": {
+      "id": "60122",
+      "level": 10,
+      "description": "Windows: Logon failure - unknown user or bad password (multiple attempts).",
+      "mitre": {"id": ["T1110"], "tactic": ["Credential Access"]}
+    },
+    "data": {
+      "win": {
+        "system": {"eventID": "4625", "channel": "Security"},
+        "eventdata": {
+          "targetUserName": "miniSOC_fake_user",
+          "ipAddress": "127.0.0.1",
+          "workstationName": "WIN-EVAL"
+        }
+      }
+    }
+  },
+  {
+    "@timestamp": "2026-11-14T14:05:03.000Z",
+    "agent": {"id": "001", "name": "win-eval-victim", "ip": "192.168.56.20"},
+    "rule": {
+      "id": "60122",
+      "level": 10,
+      "description": "Windows: Logon failure - unknown user or bad password (multiple attempts).",
+      "mitre": {"id": ["T1110"], "tactic": ["Credential Access"]}
+    },
+    "data": {
+      "win": {
+        "system": {"eventID": "4625", "channel": "Security"},
+        "eventdata": {
+          "targetUserName": "miniSOC_fake_user",
+          "ipAddress": "127.0.0.1",
+          "workstationName": "WIN-EVAL"
+        }
+      }
+    }
+  },
+  {
+    "@timestamp": "2026-11-14T14:06:15.400Z",
+    "agent": {"id": "001", "name": "win-eval-victim", "ip": "192.168.56.20"},
+    "rule": {
+      "id": "91817",
+      "level": 12,
+      "description": "Sysmon - Suspicious PowerShell execution with EncodedCommand.",
+      "mitre": {"id": ["T1059.001"], "tactic": ["Execution"]}
+    },
+    "data": {
+      "win": {
+        "system": {"eventID": "1", "channel": "Microsoft-Windows-Sysmon/Operational"},
+        "eventdata": {
+          "user": "WIN-EVAL\\Student",
+          "image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+          "parentImage": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+          "commandLine": "powershell.exe -NoProfile -NonInteractive -EncodedCommand VwByAGkAdABlAC0ATwB1AHQAcAB1AHQAIAAiAG0AaQBuAGkAUwBPAEMAIABoAGEAcgBtAGwAZQBzAHMAIABlAG4AYwBvAGQAZQBkACAAUABvAHcAZQByAFMAaABlAGwAbAAgAGQAZQBtAG8AIgA="
+        }
+      }
+    }
+  },
+  {
+    "@timestamp": "2026-11-14T14:07:20.000Z",
+    "agent": {"id": "001", "name": "win-eval-victim", "ip": "192.168.56.20"},
+    "rule": {
+      "id": "62123",
+      "level": 12,
+      "description": "Windows Defender: Threat detected (EICAR Test File).",
+      "mitre": {"id": ["T1204"], "tactic": ["Execution"]}
+    },
+    "data": {
+      "win": {
+        "system": {"eventID": "1116", "channel": "Microsoft-Windows-Windows Defender/Operational"},
+        "eventdata": {
+          "threatName": "Virus:DOS/EICAR_Test_File",
+          "path": "file:_C:\\miniSOC_test\\eicar_test.txt"
+        }
+      }
+    }
+  },
+  {
+    "@timestamp": "2026-11-14T14:08:05.000Z",
+    "agent": {"id": "001", "name": "win-eval-victim", "ip": "192.168.56.20"},
+    "rule": {
+      "id": "60115",
+      "level": 9,
+      "description": "Windows: A scheduled task was created.",
+      "mitre": {"id": ["T1053.005"], "tactic": ["Persistence"]}
+    },
+    "data": {
+      "win": {
+        "system": {"eventID": "4698", "channel": "Security"},
+        "eventdata": {
+          "subjectUserName": "Student",
+          "taskName": "\\miniSOC_Demo_Task"
+        }
+      }
+    }
+  }
+]

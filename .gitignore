@@ -1,0 +1,14 @@
+# Secrets & local AI outputs
+.env
+ai_helper/.env
+ai_helper/.cache/
+ai_helper/output/
+
+# Python artifacts
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# OS files
+.DS_Store
+Thumbs.db
