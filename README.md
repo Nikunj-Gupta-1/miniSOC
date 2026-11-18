@@ -61,7 +61,7 @@ If you want to test a real OpenRouter response on the sample alerts:
 - Open `ai_helper/output/triage_summary.md` to see the plain-English AI briefing.
 
 ### Step 2: Set Up VirtualBox, Wazuh, and the Windows VM
-Follow the click-by-click beginner guide in **[docs/LAB_SETUP_GUIDE.md](docs/LAB_SETUP_GUIDE.md)**.
+Follow the click-by-click beginner guide in **[docs/LAB_SETUP_GUIDE.md](docs/LAB_SETUP_GUIDE.md)** — or automate the host/VM provisioning with [scripts/setup_host_virtualbox.ps1](scripts/setup_host_virtualbox.ps1), [scripts/setup_ubuntu_wazuh.sh](scripts/setup_ubuntu_wazuh.sh), and [scripts/setup_windows_victim.ps1](scripts/setup_windows_victim.ps1) (see [AGENTS.md](AGENTS.md) if running via Antigravity on Windows).
 
 ### Step 3: Trigger Alerts & Take Dashboard Screenshots
 Follow **[docs/ATTACK_PLAYBOOK.md](docs/ATTACK_PLAYBOOK.md)** to run the 4 harmless attack tests inside your Windows VM and view the results on the Wazuh Dashboard.
@@ -86,7 +86,11 @@ Open **[reports/INCIDENT_REPORT_TEMPLATE.md](reports/INCIDENT_REPORT_TEMPLATE.md
 | [ARCHITECTURE.md](ARCHITECTURE.md) | 1-page plain-English diagram and explanation of the SOC |
 | [docs/LAB_SETUP_GUIDE.md](docs/LAB_SETUP_GUIDE.md) | Click-by-click VirtualBox + Ubuntu Wazuh + Windows VM setup |
 | [docs/ATTACK_PLAYBOOK.md](docs/ATTACK_PLAYBOOK.md) | How to run the 4 safe tests, view results, and screenshot clues |
+| [scripts/setup_host_virtualbox.ps1](scripts/setup_host_virtualbox.ps1) | Windows host script to install prereqs, setup VirtualBox networking, create VMs, and take snapshots |
+| [scripts/setup_ubuntu_wazuh.sh](scripts/setup_ubuntu_wazuh.sh) | Automated Wazuh 4.14 All-in-One installer for the Ubuntu VM |
+| [scripts/setup_windows_victim.ps1](scripts/setup_windows_victim.ps1) | Windows Victim VM script to enable audit logs, Sysmon, and Wazuh Agent |
 | [scripts/simulate_attacks.ps1](scripts/simulate_attacks.ps1) | Harmless PowerShell test script with `-Cleanup` switch |
+| [AGENTS.md](AGENTS.md) | Workspace instructions & Windows Antigravity handoff guide (with `.agents/skills/windows-lab-setup`) |
 | [ai_helper/triage.py](ai_helper/triage.py) | Python AI Alert Explainer (OpenRouter + `--dry-run` + caching) |
 | [ai_helper/sample_alerts.json](ai_helper/sample_alerts.json) | Built-in sample alerts for offline testing |
 | [reports/INCIDENT_REPORT_TEMPLATE.md](reports/INCIDENT_REPORT_TEMPLATE.md) | Ready-to-fill Incident Report with an example walkthrough |
