@@ -12,3 +12,7 @@ __pycache__/
 # OS files
 .DS_Store
 Thumbs.db
+
+# Local coursework capstones, submission archives & personal IDs
+BITS_Workshop_Capstones/
+*.zip
