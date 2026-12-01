@@ -2,6 +2,18 @@
 
 **miniSOC** is a simple, step-by-step Security Operations Center (SOC) lab built for an **AI in Cybersecurity** course.
 
+![miniSOC — Architecture & Sample AI Triage Briefing Preview](assets/minisoc_overview.png)
+
+```mermaid
+flowchart LR
+    A["1. Safe Attack Triggers\n(simulate_attacks.ps1)"] -->|"Simulates harmless threats"| B["2. Victim Machine\n(Windows Eval VM + Sysmon)"]
+    B -->|"Windows & Sysmon logs"| C["3. SOC Brain\n(Ubuntu VM: Wazuh + OpenSearch)"]
+    C -->|"Stores & displays alerts"| D["4. Security Dashboard\n(Web UI in Browser)"]
+    C -->|"Exports Level >= 7 alerts"| E["5. AI Alert Helper\n(ai_helper/triage.py + OpenRouter)"]
+    D -->|"Analyst verifies evidence"| F["6. Incident Report\n(INCIDENT_REPORT_TEMPLATE.md)"]
+    E -->|"Plain-English triage summary"| F
+```
+
 You do **not** need prior networking or Linux experience. Follow the numbered steps below from top to bottom to:
 1. Build two free virtual machines on your PC.
 2. Generate 4 harmless, realistic security alerts.
